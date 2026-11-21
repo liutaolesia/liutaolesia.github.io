@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Олеся Люта — портфоліо</title>
+  <meta name="description" content="Олеся Люта — SMM-менеджер і відеомейкер. Портфоліо: ведення Instagram, контент-зйомка, дизайн, ШІ-креативи.">
+  <meta name="theme-color" content="#0c0b0a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/intro-end.jpg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти до змісту</a>
+
+  <!-- Сцена: останній кадр інтро як статичний фон -->
+  <div class="stage" aria-hidden="true"></div>
+
+  <!-- Інтро-відео -->
+  <div class="intro" id="intro">
+    <video id="introVideo" src="assets/intro.mp4" poster="assets/intro-poster.jpg" muted playsinline autoplay preload="auto"></video>
+    <div class="intro-ui">
+      <button class="intro-btn" id="introSound" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path class="snd-wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="snd-off" d="m16 9 6 6m0-6-6 6"/></svg>
+        <span>Звук</span>
+      </button>
+      <button class="intro-btn" id="introSkip" type="button">
+        <span>Пропустити</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 7 7-7 7M13 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    <button class="intro-start" id="introStart" type="button" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      <span>Відкрити портфоліо</span>
+    </button>
+    <div class="intro-progress" aria-hidden="true"><i id="introBar"></i></div>
+  </div>
+
+  <!-- Екран ноутбука: сам сайт -->
+  <div class="screen" id="screen">
+    <div class="screen-glare" aria-hidden="true"></div>
+    <div class="scroller" id="scroller">
+      <header class="topbar">
+        <a class="brand" href="#top" data-scroll>
+          <span>Люта</span><span>Олеся</span>
+        </a>
+        <nav class="nav" id="nav" aria-label="Розділи">
+          <a href="#about" data-scroll>Про мене</a>
+          <a href="#cases" data-scroll>Кейси</a>
+          <a href="#video" data-scroll>Відео</a>
+          <a href="#reviews" data-scroll>Відгуки</a>
+          <a href="#contact" data-scroll>Контакти</a>
+        </nav>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="fullBtn" type="button" aria-label="Розгорнути на весь екран" title="На весь екран">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ico-expand" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="ico-collapse" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+          </button>
+          <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main id="main" tabindex="-1">
+        <!-- HERO -->
+        <section class="hero" id="top">
+          <div class="hero-text">
+            <p class="eyebrow">Портфоліо · 2025</p>
+            <h1 class="hero-title"><span>Олеся</span><span>Люта</span></h1>
+            <p class="hero-roles">SMM-менеджер <i></i> відеомейкер <i></i> дизайн <i></i> ШІ-креативи</p>
+            <p class="hero-lead">Креативний підхід до контенту — від стандартних ідей до максимально незвичних. Скажіть, що треба, — завтра вже вмітиму!</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#cases" data-scroll>Дивитись роботи</a>
+              <a class="btn btn-ghost" href="#contact" data-scroll>Написати мені</a>
+            </div>
+          </div>
+          <figure class="hero-photo">
+            <img src="assets/i/MAHWZP196Xo.webp" alt="Олеся Люта" width="1080" height="1620">
+            <figcaption>Суми · Україна</figcaption>
+          </figure>
+        </section>
+
+        <ul class="stats" aria-label="Коротко в цифрах">
+          <li><b>25+</b><span>ніш у відеозйомці</span></li>
+          <li><b>5+</b><span>ніш у SMM</span></li>
+          <li><b>1,5</b><span>роки відеомейкером</span></li>
+          <li><b>1</b><span>рік SMM-спеціалістом</span></li>
+        </ul>
+
+        <!-- ABOUT -->
+        <section class="section" id="about" aria-labelledby="about-h">
+          <div class="section-head">
+            <p class="eyebrow">01 — About me</p>
+            <h2 id="about-h">Про мене</h2>
+          </div>
+          <div class="about-grid">
+            <div class="about-bio">
+              <p>Мене звати Олеся Люта, мені 22 роки, я родом із Сум. За освітою — медичний лаборант, зараз навчаюсь на журналістиці. 3 роки жила у Словаччині — працювала на заводах і складах, 1 рік — фармацевтом.</p>
+              <p>Люблю хейт і ризик (звісно, у межах норми), маю організаційні здібності, швидко знаходжу комунікацію з людьми й завжди готова вчитися новому.</p>
+              <ol class="timeline">
+                <li><b>10 міс.</b> direct-менеджер (з січня 2025)</li>
+                <li><b>1,5 роки</b> відеомейкер і контентмейкер</li>
+                <li><b>1 рік</b> SMM-спеціаліст</li>
+                <li><b>+</b> точкові креативи з ШІ, розробка лендингу та міні-інфопродукту</li>
+              </ol>
+            </div>
+            <div class="about-cards">
+              <article class="card">
+                <h3>Hard skills</h3>
+                <ul class="ticks">
+                  <li>зйомка контенту, монтаж</li>
+                  <li>робота зі світлом, звуком, побудова кадру</li>
+                  <li>аналіз ЦА, розробка контент-стратегій</li>
+                  <li>генерація тексту, створення зображень</li>
+                  <li>візуальна айдентика, банери, сітка профілю, обкладинки</li>
+                  <li>структура курсів і гайдів, пакування експертності, воронки продажів</li>
+                </ul>
+              </article>
+              <article class="card">
+                <h3>Soft skills</h3>
+                <ul class="ticks">
+                  <li>креативність і візуальний смак</li>
+                  <li>емпатія та розуміння аудиторії</li>
+                  <li>адаптивність і швидке навчання</li>
+                  <li>тайм-менеджмент, відповідальність</li>
+                  <li>вміння швидко знаходити рішення, мультифункціональність</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+
+          <div class="exp-grid">
+            <article class="card exp">
+              <h3>Ведення сторінок</h3>
+              <div class="chips">
+                <span>тренажерна зала</span><span>пекарня</span><span>дитячий садок</span><span>медична лабораторія</span><span>медична клініка</span><span>магазин жіночої білизни</span><span>магазин вітамінів</span><span>майстер педикюру</span>
+              </div>
+            </article>
+            <article class="card exp">
+              <h3>Відеозйомка</h3>
+              <div class="chips">
+                <span>автозйомка</span><span>майстер кератину</span><span>шугаринг</span><span>педикюр</span><span>манікюр</span><span>електроепіляція</span><span>блогер</span><span>квітковий магазин</span><span>весілля</span><span>одяг</span><span>фестиваль масажу</span><span>кавʼярня</span><span>салон краси</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="apps">
+            <h3>Додатки, в яких працюю</h3>
+            <ul>
+              <li><img src="assets/i/MAHWbNBu7Qs.webp" alt="" width="56" height="56" loading="lazy"><span>ChatGPT</span></li>
+              <li><img src="assets/i/MAHWbC3BoPk.webp" alt="" width="56" height="56" loading="lazy"><span>Claude</span></li>
+              <li><img src="assets/i/MAHWbBj3GP0.webp" alt="" width="56" height="56" loading="lazy"><span>Notion</span></li>
+              <li><img src="assets/i/MAHWbNgaIaY.webp" alt="" width="56" height="56" loading="lazy"><span>Figma</span></li>
+              <li><img src="assets/i/MAHWbFECTP8.webp" alt="" width="56" height="56" loading="lazy"><span>Google Таблиці</span></li>
+              <li><img src="assets/i/MAHWbAvGsN8.webp" alt="" width="56" height="56" loading="lazy"><span>ШІ-сервіси</span></li>
+              <li class="txt"><span>CapCut</span></li>
+              <li class="txt"><span>Canva</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- CASES -->
+        <section class="section" id="cases" aria-labelledby="cases-h">
+          <div class="section-head">
+            <p class="eyebrow">02 — Portfolio</p>
+            <h2 id="cases-h">Кейси</h2>
+          </div>
+          <div class="filters" role="tablist" aria-label="Фільтр кейсів" id="filters"></div>
+          <div id="casesList"></div>
+        </section>
+
+        <!-- VIDEO -->
+        <section class="section" id="video" aria-labelledby="video-h">
+          <div class="section-head">
+            <p class="eyebrow">03 — Video</p>
+            <h2 id="video-h">Відео</h2>
+            <p class="section-note">Відео зі звуком — натисніть, щоб дивитись.</p>
+          </div>
+          <div id="videoBlocks"></div>
+        </section>
+
+        <!-- REVIEWS -->
+        <section class="section" id="reviews" aria-labelledby="reviews-h">
+          <div class="section-head">
+            <p class="eyebrow">04 — Reviews</p>
+            <h2 id="reviews-h">Відгуки</h2>
+          </div>
+          <div id="reviewBlocks"></div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="section contact" id="contact" aria-labelledby="contact-h">
+          <figure class="contact-photo">
+            <img src="assets/i/MAHWbK5lmw4.webp" alt="Олеся Люта" loading="lazy">
+          </figure>
+          <div class="contact-body">
+            <p class="eyebrow">05 — Contact</p>
+            <h2 id="contact-h">Давай співпрацювати!</h2>
+            <p class="contact-lead">Чекаю на тебе в особистих.</p>
+            <ul class="contact-list">
+              <li><a href="https://www.instagram.com/liuta.olesia/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" class="fill"/></svg>
+                <span><small>Instagram</small>liuta.olesia</span></a></li>
+              <li><a href="https://t.me/liuta_olesia" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4 2-15z"/><path d="m9 13 8-6"/></svg>
+                <span><small>Telegram</small>liuta_olesia</span></a></li>
+              <li><a href="https://www.tiktok.com/@liuta.olesia" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 5 5.5 5"/></svg>
+                <span><small>TikTok</small>liuta.olesia</span></a></li>
+              <li><a href="https://www.youtube.com/@liuta.olesia" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z" class="fill"/></svg>
+                <span><small>YouTube</small>liuta.olesia</span></a></li>
+              <li><a href="tel:+380955388414">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+                <span><small>Телефон</small>+380 95 538 84 14</span></a></li>
+              <li><a href="mailto:lskotova16@gmail.com">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                <span><small>Email</small>lskotova16@gmail.com</span></a></li>
+            </ul>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <span>© 2025 Олеся Люта</span>
+          <a href="#top" data-scroll>Нагору ↑</a>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Лайтбокс для відео та фото -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Перегляд" hidden>
+    <button class="lb-close icon-btn" id="lbClose" type="button" aria-label="Закрити">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <button class="lb-nav lb-prev icon-btn" id="lbPrev" type="button" aria-label="Попереднє">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+    </button>
+    <div class="lb-stage" id="lbStage"></div>
+    <button class="lb-nav lb-next icon-btn" id="lbNext" type="button" aria-label="Наступне">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+    </button>
+    <p class="lb-caption" id="lbCaption"></p>
+  </div>
+
+  <script src="assets/media.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
