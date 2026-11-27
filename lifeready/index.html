@@ -289,9 +289,14 @@ html.covered,html.covered body{overflow:hidden}
 .cover-m{display:none}
 .cover-hot{all:unset;box-sizing:border-box;position:absolute;z-index:2;cursor:pointer;border-radius:999px;
   left:var(--hl,0);top:var(--ht,0);width:var(--hw,0);height:var(--hh,0);
-  transition:box-shadow .35s ease,background .35s ease;-webkit-tap-highlight-color:transparent}
-.cover-hot:hover{background:rgba(255,255,255,.08);box-shadow:0 0 0 3px rgba(255,255,255,.55),0 10px 40px rgba(31,91,255,.55)}
-.cover-hot:active{background:rgba(0,0,0,.12)}
+  -webkit-backdrop-filter:saturate(1.9) brightness(1.18) contrast(1.05);backdrop-filter:saturate(1.9) brightness(1.18) contrast(1.05);
+  animation:glow 2.6s ease-in-out infinite;transition:transform .2s ease;-webkit-tap-highlight-color:transparent}
+@keyframes glow{
+  0%,100%{box-shadow:0 0 0 2px rgba(255,255,255,.8),0 0 14px 3px rgba(255,255,255,.4),0 0 34px 8px rgba(120,170,255,.25)}
+  50%{box-shadow:0 0 0 2.5px rgba(255,255,255,1),0 0 24px 7px rgba(255,255,255,.62),0 0 52px 14px rgba(120,170,255,.4)}}
+.cover-hot:hover{-webkit-backdrop-filter:saturate(2.1) brightness(1.3) contrast(1.05);backdrop-filter:saturate(2.1) brightness(1.3) contrast(1.05)}
+.cover-hot:active{-webkit-backdrop-filter:saturate(1.6) brightness(.95);backdrop-filter:saturate(1.6) brightness(.95)}
+@media(prefers-reduced-motion:reduce){.cover-hot{animation:none;box-shadow:0 0 0 2px #fff,0 0 22px 6px rgba(255,255,255,.55)}}
 .cover-hot:focus-visible{outline:3px solid #FF7A1A;outline-offset:4px}
 .cover-hint{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:2;
   display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);color:#fff;
@@ -305,15 +310,16 @@ html.covered,html.covered body{overflow:hidden}
     background:radial-gradient(120% 60% at 70% 85%,#0b2a8a 0%,#101823 60%)}
   .cover-d{display:none}
   .cover-m{display:block;position:relative;width:100%;flex:none;background-repeat:no-repeat}
-  .cm-text{aspect-ratio:1060/860;background-image:url("assets/cover-m-text.webp");background-size:100% auto;background-position:0 0;
+  .cm-text{aspect-ratio:1010/840;background-image:url("assets/cover-m-text.webp?v=4");background-size:100% auto;background-position:0 0;
     -webkit-mask-image:linear-gradient(to bottom,#000 63%,transparent 67%),linear-gradient(to right,#000 76%,transparent 90%);
     mask-image:linear-gradient(to bottom,#000 63%,transparent 67%),linear-gradient(to right,#000 76%,transparent 90%);mask-composite:add}
-  .cm-art{flex:1 1 auto;min-height:0;width:100%;margin-top:-8%;background-image:url("assets/cover-m-art.webp");background-size:cover;background-position:62% 30%;
+  .cm-art{flex:1 1 auto;min-height:0;width:100%;margin-top:-8%;background-image:url("assets/cover-m-art.webp?v=4");background-size:cover;background-position:62% 30%;
     -webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%),linear-gradient(to bottom,transparent 0,#000 12%,#000 88%,transparent 100%);
     -webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 14%),linear-gradient(to bottom,transparent 0,#000 12%,#000 88%,transparent 100%);mask-composite:intersect}
   .cover-m-wrap{width:100%;height:100%;display:flex;flex-direction:column;position:relative;padding-top:env(safe-area-inset-top,0px)}
   .cm-text{max-height:58%}
-  .cm-text .cover-hot{left:10%;top:83%;width:45%;height:13%}
+  .cm-text .cover-hot{left:7.52%;top:85.48%;width:44.26%;height:10.48%}
+  .cm-text .cover-hot::after{content:"";position:absolute;inset:-14px -10px}
   #coverHotD{display:none}
   .cover-hint{display:none}
 }
@@ -323,7 +329,7 @@ html.covered,html.covered body{overflow:hidden}
 
 <section class="cover" id="cover" aria-labelledby="coverTitle">
   <h2 class="vh" id="coverTitle">lifeready. Онлайн-школа для реального життя. Реальні знання. Реальне життя. Знання, які стануть у нагоді кожного дня.</h2>
-  <img class="cover-d" src="assets/cover.webp" alt="" width="2000" height="1116" fetchpriority="high">
+  <img class="cover-d" src="assets/cover.webp?v=4" alt="" width="2000" height="1116" fetchpriority="high">
   <button class="cover-hot" id="coverHotD" type="button" data-cover-go aria-label="Дізнатися більше"></button>
   <div class="cover-m-wrap">
     <div class="cover-m cm-text"><button class="cover-hot" id="coverHotM" type="button" data-cover-go aria-label="Дізнатися більше"></button></div>
@@ -742,7 +748,7 @@ html.covered,html.covered body{overflow:hidden}
   var cover=document.getElementById('cover'), root=document.documentElement;
   if(root.classList.contains('covered')){
     var cimg=cover.querySelector('.cover-d'), hot=document.getElementById('coverHotD');
-    var IW=2000, IH=1116, BTN={x1:118,y1:782,x2:582,y2:884};
+    var IW=2000, IH=1116, BTN={x1:126,y1:788,x2:573,y2:876};
     function placeHot(){
       var W=innerWidth,H=innerHeight,s=Math.max(W/IW,H/IH);
       var px=parseFloat(getComputedStyle(cimg).objectPosition)/100; if(isNaN(px))px=.08;
