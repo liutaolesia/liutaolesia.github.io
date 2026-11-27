@@ -89,6 +89,12 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse 70% 55% at 50%
 .cta{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;padding:12px 22px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(10px);color:var(--white);text-decoration:none;font-weight:700;text-align:center}
 .cta b{color:var(--green)}
 .cta:hover{background:rgba(255,255,255,.18)}
+.announce{display:block;width:fit-content;max-width:100%;text-wrap:balance;position:relative;margin-bottom:8px;padding:12px 22px 12px 40px;background:rgba(255,122,26,.16);border-color:rgba(255,154,61,.7);box-shadow:0 0 0 4px rgba(255,122,26,.08),0 10px 30px rgba(0,0,0,.25);font-size:15px;line-height:1.35}
+.announce::before{content:"";position:absolute;left:18px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#FF9A3D;box-shadow:0 0 0 0 rgba(255,154,61,.6);animation:live 2.4s ease-out infinite}
+.announce:hover{background:rgba(255,122,26,.26)}
+@media(min-width:900px){.announce{max-width:none;white-space:nowrap}}
+@keyframes live{0%{box-shadow:0 0 0 0 rgba(255,154,61,.55)}70%,100%{box-shadow:0 0 0 9px rgba(255,154,61,0)}}
+@media(prefers-reduced-motion:reduce){.announce::before{animation:none}}
 
 /* вікно */
 .ov{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:rgba(2,8,34,.66);backdrop-filter:blur(6px)}
@@ -103,7 +109,12 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse 70% 55% at 50%
 .abtn:hover{background:rgba(255,255,255,.28)}
 .abtn.save{background:var(--green);color:var(--ink)}
 .abtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
-body.editing [contenteditable="true"]{outline:1.5px dashed rgba(177,201,19,.9);outline-offset:3px;cursor:text;border-radius:4px}
+.atok{flex-basis:100%;display:flex;flex-direction:column;gap:6px;padding:6px 8px 4px 0;font-size:13px}
+.atok[hidden]{display:none}
+.atok label{font-weight:700}
+.atok-row{display:flex;gap:8px}
+.atok input{flex:1;min-width:0;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font:600 14px var(--f-body)}
+.atok a{color:#C9E22A;font-weight:700}body.editing [contenteditable="true"]{outline:1.5px dashed rgba(177,201,19,.9);outline-offset:3px;cursor:text;border-radius:4px}
 body.editing .wbody[contenteditable="true"]{outline:2px dashed #94A80C;outline-offset:-8px;border-radius:0}
 .atool{display:flex;gap:8px;flex-wrap:wrap}
 .atool button{all:unset;cursor:pointer;padding:10px 16px;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;font-size:14px}
@@ -293,14 +304,15 @@ html.covered,html.covered body{overflow:hidden}
   .cover{display:flex;flex-direction:column;justify-content:center;
     background:radial-gradient(120% 60% at 70% 85%,#0b2a8a 0%,#101823 60%)}
   .cover-d{display:none}
-  .cover-m{display:block;position:relative;width:100%;flex:none;background-image:url("assets/cover-m.webp");background-repeat:no-repeat}
-  .cm-text{aspect-ratio:1060/860;background-size:188.7% auto;background-position:0% 23.4%;
+  .cover-m{display:block;position:relative;width:100%;flex:none;background-repeat:no-repeat}
+  .cm-text{aspect-ratio:1060/860;background-image:url("assets/cover-m-text.webp");background-size:100% auto;background-position:0 0;
     -webkit-mask-image:linear-gradient(to bottom,#000 63%,transparent 67%),linear-gradient(to right,#000 76%,transparent 90%);
     mask-image:linear-gradient(to bottom,#000 63%,transparent 67%),linear-gradient(to right,#000 76%,transparent 90%);mask-composite:add}
-  .cm-art{aspect-ratio:985/1116;width:100%;margin-top:-8%;background-size:203% auto;background-position:100% 0%;
+  .cm-art{flex:1 1 auto;min-height:0;width:100%;margin-top:-8%;background-image:url("assets/cover-m-art.webp");background-size:cover;background-position:62% 30%;
     -webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%),linear-gradient(to bottom,transparent 0,#000 12%,#000 88%,transparent 100%);
     -webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 14%),linear-gradient(to bottom,transparent 0,#000 12%,#000 88%,transparent 100%);mask-composite:intersect}
-  .cover-m-wrap{width:min(100%,calc(100dvh * .5),560px);margin:0 auto;position:relative}
+  .cover-m-wrap{width:100%;height:100%;display:flex;flex-direction:column;position:relative;padding-top:env(safe-area-inset-top,0px)}
+  .cm-text{max-height:58%}
   .cm-text .cover-hot{left:10%;top:83%;width:45%;height:13%}
   #coverHotD{display:none}
   .cover-hint{display:none}
@@ -333,6 +345,7 @@ html.covered,html.covered body{overflow:hidden}
   </header>
 
   <section class="hello">
+    <a class="cta announce" href="https://www.instagram.com/lifeready.school/" target="_blank" rel="noopener noreferrer">Пробний урок з фінансової грамотності · <b>5 грудня, 11:00</b> · напишіть у дірект «Реальність»</a>
     <span class="slogan">Реальні знання. Реальне життя.</span>
     <h1>Онлайн-школа життя для підлітків 13–18 років</h1>
     <p>Оберіть плашку: про школу, курси, правила, ціни, знижки чи відповіді на питання.</p>
@@ -346,7 +359,7 @@ html.covered,html.covered body{overflow:hidden}
 </nav>
   </main>
 
-  <div class="dock"><a class="cta" href="https://www.instagram.com/lifeready.school/" target="_blank" rel="noopener noreferrer">Пробний урок з фінансової грамотності · <b>5 грудня, 11:00</b> · напишіть у дірект «Реальність»</a>
+  <div class="dock">
     <section class="rev" aria-labelledby="revt">
       <div><h2 id="revt">Відгуки</h2><p>Ваш підліток уже був на уроці lifeready? Розкажіть, як Вам. Кожен відгук ми читаємо особисто.</p></div>
       <a class="revbtn" id="revlink" href="https://docs.google.com/forms/d/e/1FAIpQLSfukqXebfQgxw7mzKV-7VEpJFKyj_BsDJCQl1QFQUIlD30yzg/viewform" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Залишити відгук</a>
@@ -364,6 +377,15 @@ html.covered,html.covered body{overflow:hidden}
   <span class="atxt" id="astat">Режим редагування: натисніть на текст, щоб змінити його</span>
   <button type="button" class="abtn save" id="asave">Зберегти зміни</button>
   <button type="button" class="abtn" id="acancel">Скасувати</button>
+  <form class="atok" id="atok" hidden>
+    <label for="atokIn">Ключ доступу GitHub (вводиться один раз на цьому пристрої)</label>
+    <div class="atok-row">
+      <input id="atokIn" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required>
+      <button type="submit" class="abtn save">Зберегти</button>
+    </div>
+    <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Створити ключ на GitHub →</a>
+  </form>
+  <button type="button" class="abtn" id="aforget" hidden>Вийти з редагування на цьому пристрої</button>
 </div>
 <div class="chat" id="chat" hidden>
   <div class="bwrap">
@@ -780,21 +802,21 @@ html.covered,html.covered body{overflow:hidden}
   ov.addEventListener('click',function(e){if(e.target===ov)close();});
   addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)close();});
 
-  /* адмін-режим: редагувати текст прямо на сайті й зберегти нову версію (лише для власника) */
-  var editing=false, pdoc=null, art=null;
+  /* адмін-режим: олівець «Редагувати сайт» → правите текст прямо на сторінці → «Зберегти зміни»
+     записує нову версію файлу в GitHub (репозиторій сайту), і за 1–2 хв сайт оновлюється.
+     Олівець видно лише власниці: відкрийте сайт з ?edit у кінці адреси, введіть ключ GitHub один раз —
+     далі на цьому пристрої олівець з'являтиметься сам. Відвідувачі його не бачать. */
+  var GH={repo:'liutaolesia/liutaolesia.github.io',path:'lifeready/index.html',branch:'main',key:'lifeready_gh_key'};
+  var editing=false, dirty={};
   var EDIT_SEL='.slogan,.hello h1,.hello p,.glabel,.cube .t,.cta,.rev h2,.rev p,#cmsg';
   var adminBtn=document.getElementById('adminBtn'), abar=document.getElementById('abar'), astat=document.getElementById('astat');
-  (async function(){try{
-    if(!window.claude||!window.claude.use) return;
-    var u=await window.claude.use('user'); if(!u) return;
-    var ok=false; try{ok=await u.canEdit();}catch(e){} if(!ok){try{ok=await u.isOwner();}catch(e){}}
-    if(!ok) return;
-    art=await window.claude.use('artifact'); if(art) adminBtn.hidden=false;
-  }catch(e){}})();
+  var atok=document.getElementById('atok'), atokIn=document.getElementById('atokIn'), aforget=document.getElementById('aforget'), asave=document.getElementById('asave');
+  function getKey(){try{return localStorage.getItem(GH.key)||'';}catch(e){return '';}}
+  function setKey(v){try{if(v)localStorage.setItem(GH.key,v);else localStorage.removeItem(GH.key);}catch(e){}}
+  if(getKey()||/[?&]edit(=|&|$)/.test(location.search)) adminBtn.hidden=false;
   function liveEls(){return [].slice.call(document.querySelectorAll(EDIT_SEL));}
   function startEdit(){
-    var d=document.implementation.createHTMLDocument('');d.body.innerHTML=PRISTINE;pdoc=d;
-    editing=true;document.body.classList.add('editing');abar.hidden=false;adminBtn.hidden=true;
+    editing=true;document.body.classList.add('editing');abar.hidden=false;adminBtn.hidden=true;aforget.hidden=!getKey();
     astat.textContent='Режим редагування: натисніть на текст, щоб змінити його';
     liveEls().forEach(function(el){el.contentEditable='true';el.spellcheck=false;});
     if(!ov.hidden&&curId)makeWinEditable();
@@ -811,26 +833,52 @@ html.covered,html.covered body{overflow:hidden}
       n.scrollIntoView({block:'center',behavior:'smooth'});});
   }
   function saveWin(){
-    if(!editing||!curId||!pdoc)return;
+    if(!editing||!curId)return;
     var c=wb.cloneNode(true);[].forEach.call(c.querySelectorAll('.igfoot,.atool'),function(x){x.remove();});
     [].forEach.call(c.querySelectorAll('[contenteditable]'),function(x){x.removeAttribute('contenteditable');});
-    var html=c.innerHTML;
-    var live=document.querySelector('[data-panel="'+curId+'"]'),pre=pdoc.querySelector('[data-panel="'+curId+'"]');
-    if(live)live.innerHTML=html;if(pre)pre.innerHTML=html;
+    var live=document.querySelector('[data-panel="'+curId+'"]');
+    if(live&&live.innerHTML!==c.innerHTML){live.innerHTML=c.innerHTML;dirty[curId]=true;}
   }
+  function b64dec(s){var b=atob(s.replace(/\s/g,'')),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new TextDecoder('utf-8').decode(u);}
+  function b64enc(s){var u=new TextEncoder().encode(s),b='',CH=0x8000;for(var i=0;i<u.length;i+=CH)b+=String.fromCharCode.apply(null,u.subarray(i,i+CH));return btoa(b);}
+  function ghFetch(method,body){
+    return fetch('https://api.github.com/repos/'+GH.repo+'/contents/'+GH.path+(method==='GET'?'?ref='+GH.branch+'&t='+Date.now():''),{
+      method:method,cache:'no-store',
+      headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+getKey(),'X-GitHub-Api-Version':'2022-11-28'},
+      body:body?JSON.stringify(body):undefined});
+  }
+  function askKey(msg){atok.hidden=false;astat.textContent=msg;setTimeout(function(){atokIn.focus();},50);}
+  atok.addEventListener('submit',function(e){e.preventDefault();var v=atokIn.value.trim();if(!v)return;setKey(v);atokIn.value='';atok.hidden=true;aforget.hidden=false;saveAll();});
+  aforget.addEventListener('click',function(){setKey('');location.href=location.pathname;});
+  var saving=false;
   async function saveAll(){
-    if(!art||!pdoc)return;
+    if(saving)return;
     saveWin();
-    var pe=[].slice.call(pdoc.querySelectorAll(EDIT_SEL)),le=liveEls();
-    if(pe.length!==le.length){astat.textContent='Не вдалося зберегти: структура сторінки змінилась. Оновіть сторінку.';return;}
-    le.forEach(function(el,i){pe[i].innerHTML=el.innerHTML;});
-    var html='<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>'+RESET+'</style></head><body>'+pdoc.body.innerHTML+'</body></html>';
-    astat.textContent='Зберігаю…';
-    try{await art.publish(html);astat.textContent='Збережено. Сторінка оновиться.';}
-    catch(e){var c=e&&e.code;astat.textContent=c==='conflict'?'Хтось щойно зберіг іншу версію. Сторінка оновиться, повторіть зміни.':c==='not_writer'||c==='not_granted'?'Немає прав на збереження.':c==='too_large'?'Сторінка завелика для збереження.':'Не вдалося зберегти. Спробуйте ще раз.';}
+    if(!getKey()){askKey('Щоб зберегти, вставте ключ доступу GitHub:');return;}
+    saving=true;asave.disabled=true;astat.textContent='Зберігаю…';
+    try{
+      var r=await ghFetch('GET');
+      if(r.status===401||r.status===403||r.status===404){setKey('');askKey('Ключ не підійшов або не має доступу до сайту. Вставте правильний ключ:');return;}
+      if(!r.ok)throw new Error('get '+r.status);
+      var meta=await r.json(), src=b64dec(meta.content);
+      var doc=new DOMParser().parseFromString(src,'text/html');
+      var pe=[].slice.call(doc.querySelectorAll(EDIT_SEL)),le=liveEls();
+      if(pe.length!==le.length){astat.textContent='Не вдалося зберегти: сайт щойно змінився. Оновіть сторінку й повторіть правки.';return;}
+      le.forEach(function(el,i){pe[i].innerHTML=el.innerHTML;});
+      Object.keys(dirty).forEach(function(id){var s=doc.querySelector('[data-panel="'+id+'"]'),l=document.querySelector('[data-panel="'+id+'"]');if(s&&l)s.innerHTML=l.innerHTML;});
+      var out='<!doctype html>\n'+doc.documentElement.outerHTML+'\n';
+      if(out===src){astat.textContent='Змін немає — нічого зберігати.';return;}
+      var p=await ghFetch('PUT',{message:'lifeready: правки тексту через сайт',content:b64enc(out),sha:meta.sha,branch:GH.branch});
+      if(p.status===409||p.status===422){astat.textContent='Хтось щойно зберіг іншу версію. Оновіть сторінку й повторіть правки.';return;}
+      if(p.status===401||p.status===403){setKey('');askKey('Ключ не має права на запис. Створіть ключ з доступом «Contents: Read and write»:');return;}
+      if(!p.ok)throw new Error('put '+p.status);
+      dirty={};
+      astat.textContent='Збережено ✓ Сайт оновиться приблизно за 1–2 хвилини.';
+    }catch(e){astat.textContent='Не вдалося зберегти (немає інтернету?). Спробуйте ще раз.';}
+    finally{saving=false;asave.disabled=false;}
   }
   adminBtn.addEventListener('click',startEdit);
-  document.getElementById('asave').addEventListener('click',saveAll);
+  asave.addEventListener('click',saveAll);
   document.getElementById('acancel').addEventListener('click',function(){location.reload();});
 
   /* копіювання пошти */
