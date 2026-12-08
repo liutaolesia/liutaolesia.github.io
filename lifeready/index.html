@@ -47,7 +47,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse 70% 55% at 50%
 .groups{display:flex;flex-direction:column;gap:clamp(22px,3.6vh,38px);align-items:center}
 .grp{display:flex;flex-direction:column;gap:12px;align-items:center}
 .glabel{font:800 12px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.row{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(22px,3.4vw,46px);max-width:calc(var(--tile)*5 + 4*clamp(22px,3.4vw,46px))}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(22px,3.4vw,46px);max-width:calc(var(--tile)*6 + 5*clamp(22px,3.4vw,46px))}
 .tile.wide{width:calc(var(--tile)*2 + clamp(22px,3.4vw,46px));aspect-ratio:auto;height:var(--tile)}
 .c-marcel{--face:#FFFFFF;--edge:#C9C2BC;--txt:var(--ink);border-radius:clamp(18px,2vw,26px);padding:0;flex-direction:row;justify-content:flex-start;align-items:stretch}
 .c-marcel::after{display:none}
@@ -82,6 +82,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse 70% 55% at 50%
 .c-rules{--face:linear-gradient(160deg,#F7F3EF,#D8CFC8);--edge:#A79A90;--txt:var(--ink)}
 .c-prices{--face:linear-gradient(160deg,#17704E,#0E4D35);--edge:#06301F}
 .c-loyal{--face:linear-gradient(160deg,#FF9A3D,#E0661A);--edge:#8E3A08;--txt:var(--ink)}
+.c-coop{--face:linear-gradient(160deg,#5A4238,#261714);--edge:#120A08}
 .c-faq{--face:linear-gradient(160deg,#EDE6DF,#C9BCB1);--edge:#9B8B7E;--txt:var(--ink)}
 
 .dock{display:flex;justify-content:center;padding-block:0 26px}
@@ -362,15 +363,15 @@ html.covered,html.covered body{overflow:hidden}
   </header>
 
   <section class="hello">
-    <a class="cta announce" href="https://www.instagram.com/lifeready.school/" target="_blank" rel="noopener noreferrer">Пробний урок з фінансової грамотності · <b>5 грудня, 11:00</b> · напишіть у дірект «Реальність»</a>
+    <a class="cta announce" href="https://www.instagram.com/lifeready.school/" target="_blank" rel="noopener noreferrer">Запис на пробний урок · напишіть у дірект <b>«Реальність»</b></a>
     <span class="slogan">Реальні знання. Реальне життя.</span>
     <h1>Онлайн-школа життя для підлітків 13–18 років</h1>
-    <p>Оберіть плашку: про школу, курси, правила, ціни, знижки чи відповіді на питання.</p>
+    <p>Оберіть розділ: про школу, курси, правила, ціни, знижки, співпраця чи відповіді на питання.</p>
   </section>
 
   <main class="desk">
     <nav class="groups" aria-label="Розділи школи">
-<div class="grp"><span class="glabel">Про школу</span><div class="row"><button class="tile" data-open="school"><span class="cube c-school"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-5 9 5-9 5-9-5z"></path><path d="M7 12v4c0 1.5 2.5 3 5 3s5-1.5 5-3v-4"></path></svg><span class="t">Про школу</span></span></button><button class="tile" data-open="rules"><span class="cube c-rules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg><span class="t">Правила школи</span></span></button><button class="tile" data-open="prices"><span class="cube c-prices"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z"></path><circle cx="7.5" cy="8.5" r="1.5"></circle></svg><span class="t">Ціни</span></span></button><button class="tile" data-open="loyalty"><span class="cube c-loyal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"></rect><path d="M3 12h18M12 8v13"></path><path d="M12 8c-2-4-6-4-6-1.5S10 8 12 8zM12 8c2-4 6-4 6-1.5S14 8 12 8z"></path></svg><span class="t">Система лояльності</span></span></button><button class="tile" data-open="faq"><span class="cube c-faq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"></path><path d="M12 17h.01"></path></svg><span class="t">Запитання</span></span></button></div></div>
+<div class="grp"><span class="glabel">Про школу</span><div class="row"><button class="tile" data-open="school"><span class="cube c-school"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-5 9 5-9 5-9-5z"></path><path d="M7 12v4c0 1.5 2.5 3 5 3s5-1.5 5-3v-4"></path></svg><span class="t">Про школу</span></span></button><button class="tile" data-open="rules"><span class="cube c-rules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg><span class="t">Правила школи</span></span></button><button class="tile" data-open="prices"><span class="cube c-prices"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z"></path><circle cx="7.5" cy="8.5" r="1.5"></circle></svg><span class="t">Ціни</span></span></button><button class="tile" data-open="loyalty"><span class="cube c-loyal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"></rect><path d="M3 12h18M12 8v13"></path><path d="M12 8c-2-4-6-4-6-1.5S10 8 12 8zM12 8c2-4 6-4 6-1.5S14 8 12 8z"></path></svg><span class="t">Система лояльності</span></span></button><button class="tile" data-open="coop"><span class="cube c-coop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 17l2 2a1.4 1.4 0 0 0 2-2"></path><path d="M14 14l2.5 2.5a1.4 1.4 0 0 0 2-2L15 11"></path><path d="M3 11l4-4 4 2 3-2 7 6-2.5 2.5"></path><path d="M3 11l5.5 5.5a1.4 1.4 0 0 0 2-2"></path><path d="M7 7L3 11"></path></svg><span class="t">Співпраця</span></span></button><button class="tile" data-open="faq"><span class="cube c-faq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"></path><path d="M12 17h.01"></path></svg><span class="t">Запитання</span></span></button></div></div>
 <div class="grp"><span class="glabel">Курси</span><div class="row"><button class="tile" data-open="finance"><span class="cube c-fin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"></ellipse><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"></path><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"></path></svg><span class="t">Фінансова грамот-ність + безпека</span></span></button><button class="tile" data-open="cyber"><span class="cube c-cyber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"></path><rect x="9" y="10.5" width="6" height="5" rx="1"></rect><path d="M10 10.5V9a2 2 0 0 1 4 0v1.5"></path></svg><span class="t">Кібер­безпека</span></span></button><button class="tile" data-open="sex"><span class="cube c-sex"><span class="badge">січень</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg><span class="t">Сексуаль-на освіта</span></span></button><button class="tile" data-open="communication"><span class="cube c-comm"><span class="badge">скоро</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11v8H8l-4 3V5z"></path><path d="M15 9h5v8l-3-2h-6v-2"></path></svg><span class="t">Комуніка-ція в суспільстві</span></span></button><button class="tile" data-open="rights"><span class="cube c-rights"><span class="badge">скоро</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 20h12"></path><path d="M5 8h14"></path><path d="M5 8l-3 6a3 3 0 0 0 6 0L5 8zM19 8l-3 6a3 3 0 0 0 6 0l-3-6z"></path></svg><span class="t">Права та обов’язки</span></span></button></div></div>
 <div class="grp"><span class="glabel">Дивіться</span><div class="row"><button class="tile" data-open="marcel" aria-label="Серіал «Марсель»"><span class="cube c-folder"><svg class="folder" viewBox="0 0 120 100" aria-hidden="true"><defs><linearGradient id="fb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5AA2FF"></stop><stop offset="1" stop-color="#2D6FE0"></stop></linearGradient><linearGradient id="ff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FD0FF"></stop><stop offset="1" stop-color="#5FA6F5"></stop></linearGradient></defs><path d="M8 18a8 8 0 0 1 8-8h28l10 10h50a8 8 0 0 1 8 8v58a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8z" fill="url(#fb)"></path><rect x="14" y="26" width="92" height="20" rx="4" fill="#fff" opacity=".9"></rect><path d="M4 38a8 8 0 0 1 8-8h96a8 8 0 0 1 8 8l-4 50a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8z" fill="url(#ff)"></path><path d="M4 38a8 8 0 0 1 8-8h96a8 8 0 0 1 8 8" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"></path><circle cx="60" cy="63" r="15" fill="#fff" opacity=".9"></circle><path d="M55 55.5l13 7.5-13 7.5z" fill="#2D6FE0"></path></svg><span class="t">Серіал Марсель</span></span></button></div></div>
 </nav>
@@ -430,7 +431,7 @@ html.covered,html.covered body{overflow:hidden}
   <h3>П’ять напрямків</h3>
   <div class="two">
     <div class="card"><span class="eyebrow">Набір відкрито</span><h4>Фінансова грамотність</h4><small>Що таке гроші, як їх заробляти, розподіляти, примножувати й заощаджувати.</small></div>
-    <div class="card"><span class="eyebrow">Пробний урок 19 грудня</span><h4>Кібербезпека</h4><small>Паролі, акаунти, приватність і захист від шахраїв у мережі.</small></div>
+    <div class="card"><span class="eyebrow">Старт у січні</span><h4>Кібербезпека</h4><small>Паролі, акаунти, приватність і захист від шахраїв у мережі.</small></div>
     <div class="card"><span class="eyebrow">Старт у січні</span><h4>Сексуальна освіта</h4><small>Дорослішання, догляд за собою, межі, безпека й ментальне здоров’я.</small></div>
     <div class="card"><span class="eyebrow">Скоро</span><h4>Комунікація в суспільстві і права та обов’язки</h4><small>Особисті кордони, повага до кожного, різниця між правами й обов’язками.</small></div>
   </div>
@@ -455,7 +456,7 @@ html.covered,html.covered body{overflow:hidden}
     <div class="fact"><span>Розклад</span><b>2 рази на тиждень</b></div>
     <div class="fact"><span>Ціна уроку</span><b>від 350 грн</b></div>
   </div>
-  <div class="alert" style="--acc:#B1C913"><span class="dt"><strong>5</strong>грудня</span><p>Пробний урок <b>5 грудня об 11:00</b> за Києвом, перша група стартує 9–10 грудня. Веде <b>Петро Мойсяк</b>: бухгалтер і підприємець, викладає з 2012 року.</p></div>
+  <div class="alert" style="--acc:#B1C913"><p>Веде <b>Петро Мойсяк</b>: бухгалтер і підприємець, викладає з 2012 року. Щоб записати підлітка на пробний урок, напишіть нам у дірект слово «Реальність», і ми надішлемо вільне віконечко.</p></div>
   <h3>Програма курсу</h3>
   <div class="lvl" style="--acc:#B1C913;--onacc:#261714;--accdark:#5F6C06;--soft:#F3F6DA"><header><span class="n">1</span><div><small>Рівень 1</small><h4>Я і мої гроші</h4><p>Звички й безпека: що таке гроші, як їх рахувати й берегти</p></div></header>
     <ol class="lessons"><li>Що таке гроші</li><li>Ціна, цінність і вибір</li><li>Звідки беруться гроші</li><li>Куди зникають гроші</li><li>Бюджет і накопичення</li><li>Інфляція</li><li>Банки й картки</li><li>Безпечні платежі й шахраї</li><li>Як тебе змушують купувати</li><li>Документи й державні сервіси</li><li>Мій перший мікропроєкт</li><li>Мій фінплан на 3 місяці</li></ol>
@@ -476,7 +477,7 @@ html.covered,html.covered body{overflow:hidden}
       <div class="plan"><span class="eyebrow">У групі · 15–18 років</span><h4>Фінансова безпека</h4><div class="price"><b>500 грн</b><span>за урок</span></div><p class="note">Оплата перед кожним уроком</p><div class="course"><small>або весь блок одразу · 5 уроків</small><b>2 250 грн</b><span class="save">економія 250 грн</span><small>урок виходить по 450 грн</small></div></div>
       <div class="box"><h4>Окремо або в пакеті</h4><p>5 уроків по 1 годині для 15–18 років, в одній групі. Кожен урок — окрема тема, тож почати можна з будь-якого. Окремо блок коштує 2 250 грн, а в пакеті з курсом фінансової грамотності входить у вартість курсу, без доплати.</p></div>
     </div>
-    <p class="box">Ціни з одного учня, однакові для кожного з трьох рівнів. Ще дешевше разом із друзями: дивіться плашку «Система лояльності».</p>
+    <p class="box">Ціни з одного учня, однакові для кожного з трьох рівнів. Ще дешевше разом із друзями: дивіться розділ «Система лояльності».</p>
   </div>
 </section>
 
@@ -488,7 +489,7 @@ html.covered,html.covered body{overflow:hidden}
     <div class="fact"><span>Розклад</span><b>2 рази на тиждень</b></div>
     <div class="fact"><span>Ціна уроку</span><b>від 350 грн</b></div>
   </div>
-  <div class="alert" style="--acc:#C14914;--onacc:#fff"><span class="dt"><strong>19</strong>грудня</span><p>Пробний урок <b>19 грудня</b>, старт груп — у січні. Уже на пробному уроці підліток налаштує двофакторний захист свого акаунта.</p></div>
+  <div class="alert" style="--acc:#C14914;--onacc:#fff"><p>Старт груп — у січні. Уже на пробному уроці підліток налаштує двофакторний захист свого акаунта. Щоб записатися, напишіть нам у дірект слово «Пароль».</p></div>
   <h3>Програма курсу</h3>
   <div class="lvl" style="--acc:#C14914;--accdark:#A83C0E;--soft:#F8E3DA"><header><span class="n">1</span><div><small>Рівень 1</small><h4>Мій цифровий щит</h4><p>Акаунти, паролі, телефон і шахраї: база, яку треба знати кожному</p></div></header>
     <ol class="lessons"><li>Кібербезпека — це про мене</li><li>Паролі, які не зламати</li><li>Двофакторний захист</li><li>Приватність у соцмережах</li><li>Цифровий слід</li><li>Фішинг і фейкові сайти</li><li>Шахраї в месенджерах</li><li>Безпечні покупки онлайн</li><li>Безпечний смартфон</li><li>Wi-Fi, зарядки й Bluetooth</li><li>Мене зламали: план дій</li><li>Мій цифровий щит</li></ol>
@@ -505,12 +506,12 @@ html.covered,html.covered body{overflow:hidden}
   </div>
   <div class="prh"><h3>Ціни</h3>
     <div class="plans"><div class="plan"><span class="eyebrow">до 10 дітей</span><h4>У групі</h4><div class="price"><b>350 грн</b><span>за урок</span></div><p class="note">Оплата перед кожним уроком</p><div class="course"><small>або весь курс одразу · 12 уроків</small><b>3 600 грн</b><span class="save">економія 600 грн</span><small>урок виходить по 300 грн</small></div></div><div class="plan"><span class="eyebrow">2 учні</span><h4>Удвох</h4><div class="price"><b>550 грн</b><span>за урок</span></div><p class="note">Оплата перед кожним уроком</p><div class="course"><small>або весь курс одразу · 12 уроків</small><b>5 700 грн</b><span class="save">економія 900 грн</span><small>урок виходить по 475 грн</small></div></div><div class="plan"><span class="eyebrow">1 на 1 з викладачем</span><h4>Індивідуально</h4><div class="price"><b>800 грн</b><span>за урок</span></div><p class="note">Оплата перед кожним уроком</p><div class="course"><small>або весь курс одразу · 12 уроків</small><b>8 400 грн</b><span class="save">економія 1 200 грн</span><small>урок виходить по 700 грн</small></div></div></div>
-    <p class="box">Ціни з одного учня, однакові для кожного з трьох рівнів. Ще дешевше разом із друзями: дивіться плашку «Система лояльності».</p>
+    <p class="box">Ціни з одного учня, однакові для кожного з трьох рівнів. Ще дешевше разом із друзями: дивіться розділ «Система лояльності».</p>
   </div>
 </section>
 
 <section data-panel="sex" data-title="Сексуальна освіта" data-c="#1440C8">
-  <div class="alert" style="--acc:#4A82FF;--onacc:#fff"><span class="dt"><strong>24</strong>січня</span><p>Програма курсу готова. Пробні уроки — <b>24 січня</b>. Напишіть нам у дірект, і ми повідомимо, щойно відкриємо запис.</p></div>
+  <div class="alert" style="--acc:#4A82FF;--onacc:#fff"><p>Програма курсу готова. Напишіть нам у дірект слово «Дорослішання», і ми повідомимо, щойно відкриємо запис на пробні уроки.</p></div>
   <p class="lead">Ми дамо Вашому підлітку реальні знання про дорослішання, безпеку й повагу: чесно, по суті й без відвертих подробиць.</p>
   <div class="facts">
     <div class="fact"><span>Курс</span><b>3 рівні · 36 уроків</b></div>
@@ -638,7 +639,7 @@ html.covered,html.covered body{overflow:hidden}
   <div class="plan"><span class="eyebrow">У групі · 15–18 років</span><h4>Фінансова безпека</h4><div class="price"><b>500 грн</b><span>за урок</span></div><p class="note">Оплата перед кожним уроком</p><div class="course"><small>або весь блок одразу · 5 уроків</small><b>2 250 грн</b><span class="save">економія 250 грн</span><small>урок виходить по 450 грн</small></div></div>
   <div class="box"><h4>Окремо або в пакеті</h4><p>5 уроків по 1 годині для 15–18 років, в одній групі. Кожен урок — окрема тема, тож почати можна з будь-якого. Окремо блок коштує 2 250 грн, а в пакеті з курсом фінансової грамотності входить у вартість курсу, без доплати.</p></div>
 </div>
-  <div class="box"><p>Ціни вказані з одного учня. Оплати частинами немає. Ще дешевше разом із друзями: дивіться плашку «Система лояльності».</p></div>
+  <div class="box"><p>Ціни вказані з одного учня. Оплати частинами немає. Ще дешевше разом із друзями: дивіться розділ «Система лояльності».</p></div>
 </section>
 
 <section data-panel="loyalty" data-title="Система лояльності для учнів" data-c="#E0661A" data-t="#261714">
@@ -668,9 +669,28 @@ html.covered,html.covered body{overflow:hidden}
   <div class="box"><h4>Навіщо цей серіал</h4><p>Кожна серія — одна реальна помилка, з якою стикаються на початку дорослого життя. Марсель робить її у 19, щоб Ваш підліток дізнався про неї раніше.</p></div>
 </section>
 
+<section data-panel="coop" data-title="Співпраця" data-c="#261714">
+  <p class="lead">lifeready відкрита до ідей і партнерства. Якщо Ви бачите, як ми можемо бути корисними одне одному й підліткам, — напишіть нам. Ми уважно читаємо кожну пропозицію.</p>
+  <h3>З ким ми хочемо працювати</h3>
+  <div class="three">
+    <div class="card"><span class="eyebrow">Викладачі й експерти</span><h4>Ведіть уроки з нами</h4><small>Фінанси, кібербезпека, психологія, право, здоров’я. Шукаємо людей, які вміють говорити з підлітками чесно й по суті.</small></div>
+    <div class="card"><span class="eyebrow">Компанії й бренди</span><h4>Партнерські блоки</h4><small>Освітні уроки, лекції чи спецпроєкти у Вашій сфері. Так уже працює блок «Фінансова безпека» зі StarLife.</small></div>
+    <div class="card"><span class="eyebrow">Школи, гуртки, клуби</span><h4>Уроки для Ваших учнів</h4><small>Проведемо заняття чи цикл уроків для Вашої групи онлайн за погодженим графіком.</small></div>
+    <div class="card"><span class="eyebrow">Блогери й медіа</span><h4>Спільний контент</h4><small>Ефіри, інтерв’ю, колаборації й корисні матеріали для батьків і підлітків.</small></div>
+    <div class="card"><span class="eyebrow">Батьківські спільноти</span><h4>Зустрічі й групи</h4><small>Зберемо окрему групу для Вашої спільноти або проведемо зустріч для батьків.</small></div>
+    <div class="card"><span class="eyebrow">Ідеї</span><h4>Щось своє</h4><small>Гра, інтенсив, продукт чи формат, якого ще немає? Розкажіть, і подумаємо разом.</small></div>
+  </div>
+  <div class="box"><h4>Наш принцип</h4><p>Будь-яка співпраця з lifeready — освітня і безпечна для дітей. Контакти учнів і батьків ми не передаємо партнерам без письмової згоди батьків.</p></div>
+  <h3>Як запропонувати співпрацю</h3>
+  <div class="step"><span class="num">1</span><p>Напишіть нам у Telegram, Instagram або на пошту <b>lifeready.ua@gmail.com</b>.</p></div>
+  <div class="step"><span class="num">2</span><p>Коротко розкажіть, хто Ви і яку ідею чи формат пропонуєте.</p></div>
+  <div class="step"><span class="num">3</span><p>Ми відповімо й домовимося про зустріч, щоб обговорити деталі.</p></div>
+  <a class="go" href="https://t.me/lifeready_ua" target="_blank" rel="noopener noreferrer">Написати в Telegram</a>
+</section>
+
 <section data-panel="faq" data-title="Запитання батьків" data-c="#C9BCB1" data-t="#261714">
   <div class="qgroup"><h3>Запис і пробний урок</h3>
-    <details><summary>Як записати підлітка?</summary><p>Напишіть нам у дірект слово «Реальність», і ми надішлемо вільне віконечко на пробний урок. Найближчий — з фінансової грамотності, 5 грудня об 11:00 за Києвом.</p></details>
+    <details><summary>Як записати підлітка?</summary><p>Напишіть нам у дірект слово «Реальність», і ми надішлемо вільне віконечко на пробний урок.</p></details>
     <details><summary>Як проходить пробний урок?</summary><p>30 хвилин уроку і ще 10 хвилин на питання викладачу. Участь не потребує оплати. Запису пробного уроку немає, тому краще прийти вчасно.</p></details>
     <details><summary>Пробний урок зобов’язує записатися на курс?</summary><p>Ні. Після уроку ми особисто напишемо Вам у Telegram і розповімо про курс, а рішення ухвалюєте Ви разом із підлітком.</p></details>
     <details><summary>А якщо дитина пропустила пробний урок?</summary><p>Окремо його не повторюємо, але підліток може долучитися до пробного уроку з наступною групою свого віку й напрямку.</p></details>
@@ -692,13 +712,13 @@ html.covered,html.covered body{overflow:hidden}
     <details><summary>Чи не будете вчити вкладати гроші в крипту?</summary><p>Ні. Ми починаємо з бази: що таке гроші, як їх витрачати й заощаджувати. Крипті присвячено один урок рівня 2, де підліток розбирає, як вона працює і які в ній ризики та міфи.</p></details>
     <details><summary>Курс підходить, якщо в дитини немає кишенькових грошей?</summary><p>Так. Для навчання не потрібні ні власні гроші, ні капітал.</p></details>
     <details><summary>На кібербезпеці не навчать зламувати?</summary><p>Ні. Ми пояснюємо, як працюють атаки, щоб від них захиститися, але не вчимо зламувати чуже. Свої паролі чи переписки показувати не потрібно.</p></details>
-    <details><summary>Сексуальна освіта: з якого віку й що розповідаєте?</summary><p>Рівні прив’язані до віку: 13–14, 15–16 і 17–18 років. Говоримо про дорослішання, догляд за собою, межі, згоду, здоров’я й безпеку — спокійно, по суті й без відвертих подробиць. Повна програма — у плашці «Сексуальна освіта».</p></details>
+    <details><summary>Сексуальна освіта: з якого віку й що розповідаєте?</summary><p>Рівні прив’язані до віку: 13–14, 15–16 і 17–18 років. Говоримо про дорослішання, догляд за собою, межі, згоду, здоров’я й безпеку — спокійно, по суті й без відвертих подробиць. Повна програма — у розділі «Сексуальна освіта».</p></details>
     <details><summary>Хлопці й дівчата навчаються разом?</summary><p>Ні, на сексуальній освіті групи окремі для дівчат і хлопців. Для участі потрібна письмова згода батьків і заповнена форма.</p></details>
     <details><summary>Комунікація в суспільстві — це психолог?</summary><p>Ні, це не терапія. Підліток отримує знання й готові інструменти: як будувати кордони, говорити на рівних і поважати інших.</p></details>
     <details><summary>Права та обов’язки замінять консультацію юриста?</summary><p>Ні. Курс дає загальні знання про права, обов’язки й відповідальність, але не замінює юридичної консультації щодо конкретної ситуації.</p></details>
   </div>
   <div class="qgroup"><h3>Оплата й пропуски</h3>
-    <details><summary>Як оплатити курс?</summary><p>Два способи: за кожен урок окремо, перед його початком, або одразу за весь рівень із 12 уроків — так вигідніше. Урок у групі коштує 350 грн, удвох — 550 грн, індивідуально — 800 грн. Усі ціни — у плашці «Ціни».</p></details>
+    <details><summary>Як оплатити курс?</summary><p>Два способи: за кожен урок окремо, перед його початком, або одразу за весь рівень із 12 уроків — так вигідніше. Урок у групі коштує 350 грн, удвох — 550 грн, індивідуально — 800 грн. Усі ціни — у розділі «Ціни».</p></details>
     <details><summary>Що, якщо підліток пропустить урок?</summary><p>Запис уроку лишається в групі. Якщо попередити адміністратора в Telegram або в чаті групи за 24 години: при оплаті за кожен урок за цей урок не платите, при оплаті курсу в групі повернемо кошти за 1 урок протягом 7 днів, а заняття удвох чи індивідуально перенесемо.</p></details>
     <details><summary>А якщо пропуск через хворобу, світло чи обстріли?</summary><p>При хворобі повернемо кошти за урок, якщо протягом 2 днів надішлете довідку від лікаря. Пропуск через воєнний стан повертаємо без довідок і пояснень.</p></details>
     <details><summary>Що, якщо я передумаю після першого платежу?</summary><p>Сплачена сума не повертається повністю, повернення можливе лише за окремі пропущені уроки за правилами школи. Якщо урок не відбувся з нашої вини, переносимо його або повертаємо кошти.</p></details>
