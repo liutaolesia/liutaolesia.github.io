@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>lifeready — онлайн-школа життя для підлітків</title>
-<meta name="description" content="lifeready — онлайн-школа для підлітків 13–18 років: фінансова грамотність, кібербезпека, сексуальна освіта. Zoom, групи до 10 учасників.">
+<meta name="description" content="lifeready — онлайн-школа для підлітків 13–18 років: фінансова грамотність, кібербезпека, сексуальна освіта, комунікація в суспільстві, права та обов’язки. Живі онлайн-зустрічі з викладачем: у групі до 10 учасників, удвох або індивідуально.">
 <link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;text y='.9em' font-size='90'&gt;🌱&lt;/text&gt;&lt;/svg&gt;">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Unbounded:wght@500;700;800&amp;family=Oswald:wght@600;700&amp;display=swap">
 <style>[hidden]:not([hidden=until-found i]){display:none!important}</style>
@@ -38,6 +38,11 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse 70% 55% at 50%
 .ig:focus-visible,.tile:focus-visible,.x:focus-visible,.cta:focus-visible,.go:focus-visible,summary:focus-visible{outline:3px solid var(--green);outline-offset:4px}
 
 .hello{text-align:center;max-width:720px;margin:clamp(10px,3vh,30px) auto 0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.how{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:max-content;max-width:calc(100vw - 32px)}
+.how li{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:10px 16px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-align:left}
+.how b{font:700 14.5px/1.2 var(--f-head);color:#fff}
+.how span{font-size:12.5px;line-height:1.3;color:var(--muted)}
+@media(max-width:600px){.how{display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:none}.how li{padding:9px 12px}}
 .slogan{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--green);color:var(--ink);font-weight:800;font-size:13px;letter-spacing:.04em}
 .hello h1{margin:0;font:700 clamp(22px,4.2vw,40px)/1.15 var(--f-head);text-wrap:balance}
 .hello p{margin:0;color:var(--muted);max-width:52ch}
@@ -363,16 +368,22 @@ html.covered,html.covered body{overflow:hidden}
   </header>
 
   <section class="hello">
-    <a class="cta announce" href="https://www.instagram.com/lifeready.school/" target="_blank" rel="noopener noreferrer">Запис на пробний урок · напишіть у дірект <b>«Реальність»</b></a>
+    <a class="cta announce" href="https://www.instagram.com/lifeready.school/" target="_blank" rel="noopener noreferrer">Запис відкрито на всі напрямки · напишіть у дірект <b>«Реальність»</b></a>
     <span class="slogan">Реальні знання. Реальне життя.</span>
     <h1>Онлайн-школа життя для підлітків 13–18 років</h1>
+    <ul class="how" aria-label="Як проходять уроки">
+      <li><b>Жива онлайн-зустріч</b><span>з викладачем, 1 година</span></li>
+      <li><b>У групі</b><span>до 10 підлітків одного віку</span></li>
+      <li><b>Удвох</b><span>з другом, сестрою чи братом</span></li>
+      <li><b>Індивідуально</b><span>1 на 1 з викладачем</span></li>
+    </ul>
     <p>Оберіть розділ: про школу, курси, правила, ціни, знижки, співпраця чи відповіді на питання.</p>
   </section>
 
   <main class="desk">
     <nav class="groups" aria-label="Розділи школи">
 <div class="grp"><span class="glabel">Про школу</span><div class="row"><button class="tile" data-open="school"><span class="cube c-school"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-5 9 5-9 5-9-5z"></path><path d="M7 12v4c0 1.5 2.5 3 5 3s5-1.5 5-3v-4"></path></svg><span class="t">Про школу</span></span></button><button class="tile" data-open="rules"><span class="cube c-rules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg><span class="t">Правила школи</span></span></button><button class="tile" data-open="prices"><span class="cube c-prices"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z"></path><circle cx="7.5" cy="8.5" r="1.5"></circle></svg><span class="t">Ціни</span></span></button><button class="tile" data-open="loyalty"><span class="cube c-loyal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"></rect><path d="M3 12h18M12 8v13"></path><path d="M12 8c-2-4-6-4-6-1.5S10 8 12 8zM12 8c2-4 6-4 6-1.5S14 8 12 8z"></path></svg><span class="t">Система лояльності</span></span></button><button class="tile" data-open="coop"><span class="cube c-coop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 17l2 2a1.4 1.4 0 0 0 2-2"></path><path d="M14 14l2.5 2.5a1.4 1.4 0 0 0 2-2L15 11"></path><path d="M3 11l4-4 4 2 3-2 7 6-2.5 2.5"></path><path d="M3 11l5.5 5.5a1.4 1.4 0 0 0 2-2"></path><path d="M7 7L3 11"></path></svg><span class="t">Співпраця</span></span></button><button class="tile" data-open="faq"><span class="cube c-faq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"></path><path d="M12 17h.01"></path></svg><span class="t">Запитання</span></span></button></div></div>
-<div class="grp"><span class="glabel">Курси</span><div class="row"><button class="tile" data-open="finance"><span class="cube c-fin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"></ellipse><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"></path><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"></path></svg><span class="t">Фінансова грамот-ність + безпека</span></span></button><button class="tile" data-open="cyber"><span class="cube c-cyber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"></path><rect x="9" y="10.5" width="6" height="5" rx="1"></rect><path d="M10 10.5V9a2 2 0 0 1 4 0v1.5"></path></svg><span class="t">Кібер­безпека</span></span></button><button class="tile" data-open="sex"><span class="cube c-sex"><span class="badge">січень</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg><span class="t">Сексуаль-на освіта</span></span></button><button class="tile" data-open="communication"><span class="cube c-comm"><span class="badge">скоро</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11v8H8l-4 3V5z"></path><path d="M15 9h5v8l-3-2h-6v-2"></path></svg><span class="t">Комуніка-ція в суспільстві</span></span></button><button class="tile" data-open="rights"><span class="cube c-rights"><span class="badge">скоро</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 20h12"></path><path d="M5 8h14"></path><path d="M5 8l-3 6a3 3 0 0 0 6 0L5 8zM19 8l-3 6a3 3 0 0 0 6 0l-3-6z"></path></svg><span class="t">Права та обов’язки</span></span></button></div></div>
+<div class="grp"><span class="glabel">Курси</span><div class="row"><button class="tile" data-open="finance"><span class="cube c-fin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"></ellipse><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"></path><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"></path></svg><span class="t">Фінансова грамот-ність + безпека</span></span></button><button class="tile" data-open="cyber"><span class="cube c-cyber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"></path><rect x="9" y="10.5" width="6" height="5" rx="1"></rect><path d="M10 10.5V9a2 2 0 0 1 4 0v1.5"></path></svg><span class="t">Кібер­безпека</span></span></button><button class="tile" data-open="sex"><span class="cube c-sex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg><span class="t">Сексуаль-на освіта</span></span></button><button class="tile" data-open="communication"><span class="cube c-comm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11v8H8l-4 3V5z"></path><path d="M15 9h5v8l-3-2h-6v-2"></path></svg><span class="t">Комуніка-ція в суспільстві</span></span></button><button class="tile" data-open="rights"><span class="cube c-rights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 20h12"></path><path d="M5 8h14"></path><path d="M5 8l-3 6a3 3 0 0 0 6 0L5 8zM19 8l-3 6a3 3 0 0 0 6 0l-3-6z"></path></svg><span class="t">Права та обов’язки</span></span></button></div></div>
 <div class="grp"><span class="glabel">Дивіться</span><div class="row"><button class="tile" data-open="marcel" aria-label="Серіал «Марсель»"><span class="cube c-folder"><svg class="folder" viewBox="0 0 120 100" aria-hidden="true"><defs><linearGradient id="fb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5AA2FF"></stop><stop offset="1" stop-color="#2D6FE0"></stop></linearGradient><linearGradient id="ff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FD0FF"></stop><stop offset="1" stop-color="#5FA6F5"></stop></linearGradient></defs><path d="M8 18a8 8 0 0 1 8-8h28l10 10h50a8 8 0 0 1 8 8v58a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8z" fill="url(#fb)"></path><rect x="14" y="26" width="92" height="20" rx="4" fill="#fff" opacity=".9"></rect><path d="M4 38a8 8 0 0 1 8-8h96a8 8 0 0 1 8 8l-4 50a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8z" fill="url(#ff)"></path><path d="M4 38a8 8 0 0 1 8-8h96a8 8 0 0 1 8 8" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"></path><circle cx="60" cy="63" r="15" fill="#fff" opacity=".9"></circle><path d="M55 55.5l13 7.5-13 7.5z" fill="#2D6FE0"></path></svg><span class="t">Серіал Марсель</span></span></button></div></div>
 </nav>
   </main>
@@ -423,17 +434,17 @@ html.covered,html.covered body{overflow:hidden}
 <section data-panel="school" data-title="Про школу" data-c="#0B2FA8">
   <p class="lead">lifeready — онлайн-школа, яка дає підліткам ті знання, які ніде не розкажуть, навіть у школі. Ми дамо Вашому підлітку реальні знання, які знадобляться кожного дня в реальному житті.</p>
   <div class="facts">
-    <div class="fact"><span>Формат</span><b>Zoom, наживо</b></div>
+    <div class="fact"><span>Формат</span><b>Жива онлайн-зустріч</b></div>
     <div class="fact"><span>Урок</span><b>1 година</b></div>
-    <div class="fact"><span>Група</span><b>до 10 підлітків</b></div>
+    <div class="fact"><span>Навчання</span><b>У групі, удвох чи 1 на 1</b></div>
     <div class="fact"><span>Запис уроку</span><b>назавжди</b></div>
   </div>
   <h3>П’ять напрямків</h3>
   <div class="two">
-    <div class="card"><span class="eyebrow">Набір відкрито</span><h4>Фінансова грамотність</h4><small>Що таке гроші, як їх заробляти, розподіляти, примножувати й заощаджувати.</small></div>
-    <div class="card"><span class="eyebrow">Старт у січні</span><h4>Кібербезпека</h4><small>Паролі, акаунти, приватність і захист від шахраїв у мережі.</small></div>
-    <div class="card"><span class="eyebrow">Старт у січні</span><h4>Сексуальна освіта</h4><small>Дорослішання, догляд за собою, межі, безпека й ментальне здоров’я.</small></div>
-    <div class="card"><span class="eyebrow">Скоро</span><h4>Комунікація в суспільстві і права та обов’язки</h4><small>Особисті кордони, повага до кожного, різниця між правами й обов’язками.</small></div>
+    <div class="card"><span class="eyebrow">Запис відкрито</span><h4>Фінансова грамотність</h4><small>Що таке гроші, як їх заробляти, розподіляти, примножувати й заощаджувати.</small></div>
+    <div class="card"><span class="eyebrow">Запис відкрито</span><h4>Кібербезпека</h4><small>Паролі, акаунти, приватність і захист від шахраїв у мережі.</small></div>
+    <div class="card"><span class="eyebrow">Запис відкрито</span><h4>Сексуальна освіта</h4><small>Дорослішання, догляд за собою, межі, безпека й ментальне здоров’я.</small></div>
+    <div class="card"><span class="eyebrow">Запис відкрито</span><h4>Комунікація в суспільстві і права та обов’язки</h4><small>Особисті кордони, повага до кожного, різниця між правами й обов’язками.</small></div>
   </div>
   <div class="box"><h4>Групи за віком</h4><p>13–14, 15–16 і 17–18 років. У невеликій групі кожен встигає поставити своє питання. На сексуальній освіті групи ще й окремі для дівчат і хлопців.</p></div>
   <div class="founder">
@@ -489,7 +500,7 @@ html.covered,html.covered body{overflow:hidden}
     <div class="fact"><span>Розклад</span><b>2 рази на тиждень</b></div>
     <div class="fact"><span>Ціна уроку</span><b>від 350 грн</b></div>
   </div>
-  <div class="alert" style="--acc:#C14914;--onacc:#fff"><p>Старт груп — у січні. Уже на пробному уроці підліток налаштує двофакторний захист свого акаунта. Щоб записатися, напишіть нам у дірект слово «Пароль».</p></div>
+  <div class="alert" style="--acc:#C14914;--onacc:#fff"><p>Запис відкрито. Уже на пробному уроці підліток налаштує двофакторний захист свого акаунта. Щоб записатися, напишіть нам у дірект слово «Пароль».</p></div>
   <h3>Програма курсу</h3>
   <div class="lvl" style="--acc:#C14914;--accdark:#A83C0E;--soft:#F8E3DA"><header><span class="n">1</span><div><small>Рівень 1</small><h4>Мій цифровий щит</h4><p>Акаунти, паролі, телефон і шахраї: база, яку треба знати кожному</p></div></header>
     <ol class="lessons"><li>Кібербезпека — це про мене</li><li>Паролі, які не зламати</li><li>Двофакторний захист</li><li>Приватність у соцмережах</li><li>Цифровий слід</li><li>Фішинг і фейкові сайти</li><li>Шахраї в месенджерах</li><li>Безпечні покупки онлайн</li><li>Безпечний смартфон</li><li>Wi-Fi, зарядки й Bluetooth</li><li>Мене зламали: план дій</li><li>Мій цифровий щит</li></ol>
@@ -511,7 +522,7 @@ html.covered,html.covered body{overflow:hidden}
 </section>
 
 <section data-panel="sex" data-title="Сексуальна освіта" data-c="#1440C8">
-  <div class="alert" style="--acc:#4A82FF;--onacc:#fff"><p>Програма курсу готова. Напишіть нам у дірект слово «Дорослішання», і ми повідомимо, щойно відкриємо запис на пробні уроки.</p></div>
+  <div class="alert" style="--acc:#4A82FF;--onacc:#fff"><p>Запис відкрито. Щоб записати підлітка на пробний урок, напишіть нам у дірект слово «Дорослішання».</p></div>
   <p class="lead">Ми дамо Вашому підлітку реальні знання про дорослішання, безпеку й повагу: чесно, по суті й без відвертих подробиць.</p>
   <div class="facts">
     <div class="fact"><span>Курс</span><b>3 рівні · 36 уроків</b></div>
@@ -543,7 +554,7 @@ html.covered,html.covered body{overflow:hidden}
 </section>
 
 <section data-panel="communication" data-title="Комунікація в суспільстві" data-c="#754020">
-  <div class="alert" style="--acc:#9A5A31;--onacc:#fff"><span class="dt"><strong>…</strong>скоро</span><p>Програма курсу готова. Напишіть у дірект, і ми повідомимо про старт першими.</p></div>
+  <div class="alert" style="--acc:#9A5A31;--onacc:#fff"><p>Запис відкрито. Щоб записати підлітка на пробний урок, напишіть нам у дірект слово «Кордони».</p></div>
   <p class="lead">Ми дамо Вашому підлітку реальні знання, як будувати й відстоювати свої кордони, домовлятися без сварок, не піддаватися тиску й поважати кожного.</p>
   <div class="facts">
     <div class="fact"><span>Курс</span><b>3 рівні · 36 уроків</b></div>
@@ -569,7 +580,7 @@ html.covered,html.covered body{overflow:hidden}
 </section>
 
 <section data-panel="rights" data-title="Права та обов’язки" data-c="#5B2E12">
-  <div class="alert" style="--acc:#8A4C26;--onacc:#fff"><span class="dt"><strong>…</strong>скоро</span><p>Напрямок готуємо. Напишіть у дірект, і ми повідомимо про старт першими.</p></div>
+  <div class="alert" style="--acc:#8A4C26;--onacc:#fff"><p>Запис відкрито. Щоб записати підлітка на пробний урок, напишіть нам у дірект слово «Права».</p></div>
   <p class="lead">Чим права відрізняються від обов’язків і як не потрапити під адміністративну чи кримінальну відповідальність.</p>
   <ul class="ck" style="--accdark:#754020"><li>Які права має підліток уже зараз</li><li>Обов’язки, про які варто знати</li><li>З якого віку настає відповідальність</li><li>Де межа між «приколом» і порушенням закону</li></ul>
   <div class="box"><h4>Що це не є</h4><p>Курс дає загальні знання про права й обов’язки. Він не замінює юридичної консультації щодо конкретної ситуації.</p></div>
@@ -583,9 +594,9 @@ html.covered,html.covered body{overflow:hidden}
     <li><b>1.3</b><span>Записуючи дитину на пробний урок або на курс, батьки підтверджують, що прочитали ці правила і погоджуються з ними.</span></li>
     <li><b>1.4</b><span>Правила однакові для всіх груп, напрямків, вікових категорій та статі.</span></li></ol></div>
   <div class="rsec"><h3>2. Як влаштовано навчання</h3><ol class="rl">
-    <li><b>2.1</b><span>Уроки проходять онлайн на платформі Zoom у визначені дату й час.</span></li>
+    <li><b>2.1</b><span>Уроки проходять як жива онлайн-зустріч з викладачем у визначені дату й час.</span></li>
     <li><b>2.2</b><span>Один урок триває 1 годину.</span></li>
-    <li><b>2.3</b><span>У групі до 10 учасників.</span></li>
+    <li><b>2.3</b><span>Навчатися можна у групі (до 10 учасників), удвох або індивідуально з викладачем.</span></li>
     <li><b>2.4</b><span>Групи формуються за віком: група 1 (13–14 років), група 2 (15–16 років), група 3 (17–18 років). У напрямку «сексуальна освіта» групи додатково діляться на окремі групи для хлопців і для дівчат.</span></li>
     <li><b>2.5</b><span>Навчання проходить за курсами й рівнями. Наприклад, «Фінансова грамотність, рівень 1» складається з 12 уроків. В інших курсах кількість уроків і рівнів може відрізнятися.</span></li>
     <li><b>2.6</b><span>Уроки проходять 2 рази на тиждень. Група набирається на конкретну дату, і курс стартує в зафіксований день.</span></li>
@@ -616,7 +627,7 @@ html.covered,html.covered body{overflow:hidden}
     <li><b>5.10</b><span>Якщо учень сам залишив курс посеред навчання або його виключили за порушення правил, кошти за непройдені уроки не повертаються.</span></li>
     <li><b>5.11</b><span>Якщо урок не відбувся з вини школи (хвороба викладача, технічна проблема), урок переноситься на інший час. Якщо перенос не влаштовує, кошти за цей урок повертаються.</span></li></ol></div>
   <div class="rsec"><h3>6. Правила проведення уроків</h3><ol class="rl">
-    <li><b>6.1</b><span>Підключайтеся до Zoom за кілька хвилин до початку.</span></li>
+    <li><b>6.1</b><span>Підключайтеся до онлайн-зустрічі за кілька хвилин до початку.</span></li>
     <li><b>6.2</b><span>Перші 3–5 хвилин уроку організаційні, за цей час дитина встигає приєднатися. Група не чекає на тих, хто спізнився, урок проходить за планом.</span></li>
     <li><b>6.3</b><span>Камера вмикається за бажанням учня. Мікрофон учень вмикає тільки тоді, коли говорить.</span></li>
     <li><b>6.4</b><span>Питання під час уроку ставте через чат або піднімайте руку.</span></li>
@@ -696,7 +707,7 @@ html.covered,html.covered body{overflow:hidden}
     <details><summary>А якщо дитина пропустила пробний урок?</summary><p>Окремо його не повторюємо, але підліток може долучитися до пробного уроку з наступною групою свого віку й напрямку.</p></details>
   </div>
   <div class="qgroup"><h3>Хто веде і як навчаємо</h3>
-    <details><summary>Хто викладає?</summary><p>Фінансову грамотність веде Петро Мойсяк, бухгалтер і підприємець, викладає з 2012 року. Блок «Фінансова безпека» веде представник страхової компанії StarLife. З викладачами інших напрямків познайомимо перед стартом їхніх груп.</p></details>
+    <details><summary>Хто викладає?</summary><p>Фінансову грамотність веде Петро Мойсяк, бухгалтер і підприємець, викладає з 2012 року. Блок «Фінансова безпека» веде представник страхової компанії StarLife. З викладачами інших напрямків познайомимо перед першим уроком.</p></details>
     <details><summary>Чим це відрізняється від відео на YouTube чи шкільного предмета?</summary><p>Це живі уроки в маленькій групі однолітків, де підліток питає й розбирає свої ситуації, а не дивиться відео на самоті. Теми — ті, яких немає в шкільній програмі.</p></details>
     <details><summary>Що підліток уміє після курсу?</summary><p>У кожного рівня є чіткий результат, його видно в програмі курсу. Наприклад, після рівня 1 фінансової грамотності підліток бачить, куди йдуть його гроші, планує бюджет і не ведеться на шахраїв.</p></details>
     <details><summary>Чи є домашні завдання й оцінки?</summary><p>Домашні завдання можуть бути, але вони не обов’язкові. Оцінок немає: у кожному рівні є два тести-гри, результат бачить лише підліток.</p></details>
